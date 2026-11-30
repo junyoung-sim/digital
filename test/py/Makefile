@@ -4,9 +4,9 @@ SIM := vcs
 PWD=$(shell pwd)
 export PYTHONPATH := $(PWD):$(PYTHONPATH)
 
-VERILOG_SOURCES=$(COCOTB_PRJ_PATH)/hw/*.v
+VERILOG_SOURCES=$(DIGITAL)/hw/*.v
 
-COMPILE_ARGS += +incdir+$(COCOTB_PRJ_PATH)/hw/
+COMPILE_ARGS += +incdir+$(DIGITAL)/hw/
 COMPILE_ARGS += -sverilog
 
 WAVES=1

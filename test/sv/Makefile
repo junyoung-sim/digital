@@ -1,5 +1,5 @@
-HW_DIR   := $(TOP)/hw
-TEST_DIR := $(TOP)/test
+HW_DIR   := $(DIGITAL)/hw
+TEST_DIR := $(DIGITAL)/test/sv
 
 TESTS := $(wildcard $(TEST_DIR)/*_test.v)
 EXECS := $(patsubst %.v, %, $(TESTS))
