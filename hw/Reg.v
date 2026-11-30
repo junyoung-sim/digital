@@ -1,7 +1,7 @@
 `ifndef REG_V
 `define REG_V
 
-module Reg
+module RegPIPO
 #(
   parameter NBITS = 8
 )(

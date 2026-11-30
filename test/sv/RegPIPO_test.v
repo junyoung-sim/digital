@@ -21,7 +21,7 @@ module Top();
   logic [31:0] d;
   logic [31:0] q;
 
-   Reg #(32) reg_dut
+   RegPIPO #(32) reg_dut
   (
     .clk (clk),
     .rst (rst),
@@ -63,7 +63,7 @@ module Top();
   // Test Cases
   //==========================================================
 
-  `include "Reg_test_cases.v"
+  `include "RegPIPO_test_cases.v"
 
   //==========================================================
   // Main
