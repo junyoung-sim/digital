@@ -1,4 +1,3 @@
-logic        reset;
 logic        en;
 logic [31:0] d;
 logic [31:0] q;
