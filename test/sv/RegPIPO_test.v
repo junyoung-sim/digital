@@ -120,7 +120,7 @@ module RegPIPO_TestSuite
 
   task run_test_suite( input int test_suite, input int test_case );
     if (( test_suite <= 0 ) || ( test_suite == TEST_SUITE )) begin
-      $sformat( test_suite_name, "TestSuite: %0d\nRegPIPO(.NBITS(%0d))", TEST_SUITE, NBITS );
+      $sformat( test_suite_name, "RegPIPO(.NBITS(%0d))", NBITS );
       t.test_suite_begin( test_suite_name );
 
       if ((test_case <= 0) || (test_case == 1)) test_case_1_simple();
