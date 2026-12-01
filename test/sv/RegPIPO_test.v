@@ -169,7 +169,7 @@ module Top();
 
   RegPIPO_TestSuite
   #(
-    .TEST_SUITE(2),
+    .TEST_SUITE(3),
     .NBITS(32)
   )
   RegPIPO_32b_TestSuite();
