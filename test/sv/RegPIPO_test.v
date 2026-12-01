@@ -17,17 +17,18 @@ module Top();
   // DUT
   //==========================================================
 
-  logic        en;
-  logic [31:0] d;
-  logic [31:0] q;
+  logic        dut_reset;
+  logic        dut_en;
+  logic [31:0] dut_d;
+  logic [31:0] dut_q;
 
-   RegPIPO #(32) reg_dut
+  RegPIPO #(32) regpipo_dut
   (
     .clk (clk),
-    .rst (rst),
-    .en  (en),
-    .d   (d),
-    .q   (q)
+    .rst (dut_reset),
+    .en  (dut_en),
+    .d   (dut_d),
+    .q   (dut_q)
   );
 
   //==========================================================
@@ -36,23 +37,25 @@ module Top();
 
   task check
   (
-    logic        _en,
-    logic [31:0] _d,
-    logic [31:0] _q
+    logic        reset,
+    logic        en,
+    logic [31:0] d,
+    logic [31:0] q
   );
 
     if(!t.failed) begin
       #8;
     
-      en = _en;
-      d  = _d;
+      dut_reset = reset;
+      dut_en    = en;
+      dut_d     = d;
   
       if(t.n != 0) begin
-        $display("%3d: en=%b d=%h q=%h (%h)\n",
-          t.cycles, en, d, q, _q);
+        $display("%3d : rst=%b en=%b d=%h q=%h (q=%h)\n",
+          t.cycles, dut_reset, dut_en, dut_d, dut_q, q);
       end
 
-      `CHECK_EQ_HEX(_q, q);
+      `CHECK_EQ_HEX(dut_q, q);
       
       #2;
     end
