@@ -26,7 +26,15 @@ module ClockDiv_TestSuite
   // DUT
   //----------------------------------------------------------
 
-  
+  logic dut_rst;
+  logic dut_clk_out;
+
+  ClockDiv #(N) clockdiv_dut
+  (
+    .clk     (clk),
+    .rst     (rst | dut_rst),
+    .clk_out (dut_clk_out)
+  );
 
   //----------------------------------------------------------
   // Verification
@@ -34,21 +42,22 @@ module ClockDiv_TestSuite
 
   task check
   (
-    
+    input logic reset,
+    input logic clk_out
   );
 
     if(!t.failed) begin
 
-      
+      dut_rst = reset;
 
       #8;
   
       if(t.n != 0) begin
-        $display("%3d : \n",
-          t.cycles);
+        $display("%3d : rst=%b clk_out=%b (%b)\n",
+          t.cycles, dut_rst, dut_clk_out, clk_out);
       end
 
-      `CHECK_EQ_HEX();
+      `CHECK_EQ(dut_clk_out, clk_out);
       
       #2;
 
@@ -60,8 +69,20 @@ module ClockDiv_TestSuite
   // Test Cases
   //----------------------------------------------------------
 
+  int cycles;
+  int counter;
+
   task test_case_1_simple();
     t.test_case_begin( "test_case_1_simple" );
+
+    cycles  = 0;
+    counter = 0;
+
+    while(cycles++ < 10000) begin
+      check(0, !(counter++ < N/2));
+      if(counter == N)
+        counter = 0;
+    end
 
   endtask
 
@@ -112,6 +133,20 @@ module Top();
   )
   ClockDiv2_TestSuite();
 
+  ClockDiv_TestSuite
+  #(
+    .TEST_SUITE(2),
+    .N(4)
+  )
+  ClockDiv4_TestSuite();
+
+  ClockDiv_TestSuite
+  #(
+    .TEST_SUITE(3),
+    .N(8)
+  )
+  ClockDiv8_TestSuite();
+
   //----------------------------------------------------------
   // main
   //----------------------------------------------------------
@@ -119,7 +154,9 @@ module Top();
   initial begin
     t.test_bench_begin(`__FILE__);
 
-    ClockDiv2_TestSuite.run_test_suite  (t.test_suite, t.test_case);
+    ClockDiv2_TestSuite.run_test_suite (t.test_suite, t.test_case);
+    ClockDiv4_TestSuite.run_test_suite (t.test_suite, t.test_case);
+    ClockDiv8_TestSuite.run_test_suite (t.test_suite, t.test_case);
 
     t.test_bench_end();
   end
