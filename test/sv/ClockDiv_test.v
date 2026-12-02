@@ -26,13 +26,12 @@ module ClockDiv_TestSuite
   // DUT
   //----------------------------------------------------------
 
-  logic dut_rst;
   logic dut_clk_out;
 
   ClockDiv #(N) clockdiv_dut
   (
     .clk     (clk),
-    .rst     (rst | dut_rst),
+    .rst     (rst),
     .clk_out (dut_clk_out)
   );
 
@@ -42,19 +41,16 @@ module ClockDiv_TestSuite
 
   task check
   (
-    input logic reset,
     input logic clk_out
   );
 
     if(!t.failed) begin
 
-      dut_rst = reset;
-
       #8;
   
       if(t.n != 0) begin
-        $display("%3d : rst=%b clk_out=%b (%b)\n",
-          t.cycles, dut_rst, dut_clk_out, clk_out);
+        $display("%3d : clk_out=%b (%b)\n",
+          t.cycles, dut_clk_out, clk_out);
       end
 
       `CHECK_EQ(dut_clk_out, clk_out);
@@ -79,7 +75,7 @@ module ClockDiv_TestSuite
     counter = 0;
 
     while(cycles++ < 10000) begin
-      check(0, !(counter++ < N/2));
+      check(!(counter++ < N/2));
       if(counter == N)
         counter = 0;
     end
