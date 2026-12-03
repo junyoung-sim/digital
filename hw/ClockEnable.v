@@ -1,11 +1,11 @@
-`ifndef CLOCKEN_V
-`define CLOCKEN_V
+`ifndef CLOCKENABLE_V
+`define CLOCKENABLE_V
 
 //==========================================================
 // Clock Enable
 //==========================================================
 
-module ClockEn
+module ClockEnable
 #(
   parameter N = 2
 )(

@@ -1,15 +1,15 @@
 //==========================================================
-// Reg_test
+// Register_test
 //==========================================================
 
-`include "Reg.v"
+`include "Register.v"
 `include "TestUtils.v"
 
 //==========================================================
 // Parameterized Test Suite
 //==========================================================
 
-module Reg_TestSuite
+module Register_TestSuite
 #(
   parameter TEST_SUITE,
   parameter NBITS
@@ -31,7 +31,7 @@ module Reg_TestSuite
   logic [NBITS-1:0] dut_d;
   logic [NBITS-1:0] dut_q;
 
-  Reg #(NBITS) reg_dut
+  Register #(NBITS) Register_dut
   (
     .clk (clk),
     .rst (rst | dut_rst),
@@ -120,7 +120,7 @@ module Reg_TestSuite
 
   task run_test_suite( input int test_suite, input int test_case );
     if (( test_suite <= 0 ) || ( test_suite == TEST_SUITE )) begin
-      $sformat( test_suite_name, "Reg(.NBITS(%0d))", NBITS );
+      $sformat( test_suite_name, "Register(.NBITS(%0d))", NBITS );
       t.test_suite_begin( test_suite_name );
 
       if ((test_case <= 0) || (test_case == 1)) test_case_1_simple();
@@ -153,26 +153,26 @@ module Top();
   // Parameterized Test Suites
   //----------------------------------------------------------
 
-  Reg_TestSuite
+  Register_TestSuite
   #(
     .TEST_SUITE(1),
     .NBITS(8)
   )
-  Reg_8b_TestSuite();
+  Register_8b_TestSuite();
 
-  Reg_TestSuite
+  Register_TestSuite
   #(
     .TEST_SUITE(2),
     .NBITS(16)
   )
-  Reg_16b_TestSuite();
+  Register_16b_TestSuite();
 
-  Reg_TestSuite
+  Register_TestSuite
   #(
     .TEST_SUITE(3),
     .NBITS(32)
   )
-  Reg_32b_TestSuite();
+  Register_32b_TestSuite();
 
   //----------------------------------------------------------
   // main
@@ -181,9 +181,9 @@ module Top();
   initial begin
     t.test_bench_begin(`__FILE__);
 
-    Reg_8b_TestSuite.run_test_suite  (t.test_suite, t.test_case);
-    Reg_16b_TestSuite.run_test_suite (t.test_suite, t.test_case);
-    Reg_32b_TestSuite.run_test_suite (t.test_suite, t.test_case);
+    Register_8b_TestSuite.run_test_suite  (t.test_suite, t.test_case);
+    Register_16b_TestSuite.run_test_suite (t.test_suite, t.test_case);
+    Register_32b_TestSuite.run_test_suite (t.test_suite, t.test_case);
 
     t.test_bench_end();
   end

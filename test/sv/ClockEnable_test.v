@@ -1,15 +1,15 @@
 //==========================================================
-// ClockEn_test
+// ClockEnable_test
 //==========================================================
 
-`include "ClockEn.v"
+`include "ClockEnable.v"
 `include "TestUtils.v"
 
 //==========================================================
 // Parameterized Test Suite
 //==========================================================
 
-module ClockEn_TestSuite
+module ClockEnable_TestSuite
 #(
   parameter TEST_SUITE,
   parameter N
@@ -29,7 +29,7 @@ module ClockEn_TestSuite
   logic dut_rst;
   logic dut_en;
 
-  ClockEn #(N) ClockEn_dut
+  ClockEnable #(N) ClockEnable_dut
   (
     .clk (clk),
     .rst (rst | dut_rst),
@@ -111,7 +111,7 @@ module ClockEn_TestSuite
 
   task run_test_suite( input int test_suite, input int test_case );
     if (( test_suite <= 0 ) || ( test_suite == TEST_SUITE )) begin
-      $sformat( test_suite_name, "ClockEn(.N(%0d))", N );
+      $sformat( test_suite_name, "ClockEnable(.N(%0d))", N );
       t.test_suite_begin( test_suite_name );
 
       if ((test_case <= 0) || (test_case == 1)) test_case_1_simple();
@@ -144,26 +144,26 @@ module Top();
   // Parameterized Test Suites
   //----------------------------------------------------------
 
-  ClockEn_TestSuite
+  ClockEnable_TestSuite
   #(
     .TEST_SUITE(1),
     .N(1)
   )
-  ClockEn1_TestSuite();
+  ClockEnable1_TestSuite();
 
-  ClockEn_TestSuite
+  ClockEnable_TestSuite
   #(
     .TEST_SUITE(2),
     .N(2)
   )
-  ClockEn2_TestSuite();
+  ClockEnable2_TestSuite();
 
-  ClockEn_TestSuite
+  ClockEnable_TestSuite
   #(
     .TEST_SUITE(3),
     .N(3)
   )
-  ClockEn3_TestSuite();
+  ClockEnable3_TestSuite();
 
   //----------------------------------------------------------
   // main
@@ -172,9 +172,9 @@ module Top();
   initial begin
     t.test_bench_begin(`__FILE__);
 
-    ClockEn1_TestSuite.run_test_suite (t.test_suite, t.test_case);
-    ClockEn2_TestSuite.run_test_suite (t.test_suite, t.test_case);
-    ClockEn3_TestSuite.run_test_suite (t.test_suite, t.test_case);
+    ClockEnable1_TestSuite.run_test_suite (t.test_suite, t.test_case);
+    ClockEnable2_TestSuite.run_test_suite (t.test_suite, t.test_case);
+    ClockEnable3_TestSuite.run_test_suite (t.test_suite, t.test_case);
 
     t.test_bench_end();
   end

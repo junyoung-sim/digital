@@ -1,11 +1,11 @@
-`ifndef CLOCKDIV_V
+`ifndef CLOCKDIVIDER_V
 `define CLOCKDIV_V
 
 //==========================================================
 // Clock Divider
 //==========================================================
 
-module ClockDiv
+module ClockDivider
 #(
   parameter N = 2 // N=2^k (k >= 1)
 )(

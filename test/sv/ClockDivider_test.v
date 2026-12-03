@@ -1,15 +1,15 @@
 //==========================================================
-// ClockDiv_test
+// ClockDivider_test
 //==========================================================
 
-`include "ClockDiv.v"
+`include "ClockDivider.v"
 `include "TestUtils.v"
 
 //==========================================================
 // Parameterized Test Suite
 //==========================================================
 
-module ClockDiv_TestSuite
+module ClockDivider_TestSuite
 #(
   parameter TEST_SUITE,
   parameter N
@@ -29,7 +29,7 @@ module ClockDiv_TestSuite
   logic dut_rst;
   logic dut_clk_out;
 
-  ClockDiv #(N) clockdiv_dut
+  ClockDivider #(N) ClockDivider_dut
   (
     .clk     (clk),
     .rst     (rst | dut_rst),
@@ -112,7 +112,7 @@ module ClockDiv_TestSuite
 
   task run_test_suite( input int test_suite, input int test_case );
     if (( test_suite <= 0 ) || ( test_suite == TEST_SUITE )) begin
-      $sformat( test_suite_name, "ClockDiv(.N(%0d))", N );
+      $sformat( test_suite_name, "ClockDivider(.N(%0d))", N );
       t.test_suite_begin( test_suite_name );
 
       if ((test_case <= 0) || (test_case == 1)) test_case_1_simple();
@@ -145,26 +145,26 @@ module Top();
   // Parameterized Test Suites
   //----------------------------------------------------------
 
-  ClockDiv_TestSuite
+  ClockDivider_TestSuite
   #(
     .TEST_SUITE(1),
     .N(2)
   )
-  ClockDiv2_TestSuite();
+  ClockDivider2_TestSuite();
 
-  ClockDiv_TestSuite
+  ClockDivider_TestSuite
   #(
     .TEST_SUITE(2),
     .N(4)
   )
-  ClockDiv4_TestSuite();
+  ClockDivider4_TestSuite();
 
-  ClockDiv_TestSuite
+  ClockDivider_TestSuite
   #(
     .TEST_SUITE(3),
     .N(8)
   )
-  ClockDiv8_TestSuite();
+  ClockDivider8_TestSuite();
 
   //----------------------------------------------------------
   // main
@@ -173,9 +173,9 @@ module Top();
   initial begin
     t.test_bench_begin(`__FILE__);
 
-    ClockDiv2_TestSuite.run_test_suite (t.test_suite, t.test_case);
-    ClockDiv4_TestSuite.run_test_suite (t.test_suite, t.test_case);
-    ClockDiv8_TestSuite.run_test_suite (t.test_suite, t.test_case);
+    ClockDivider2_TestSuite.run_test_suite (t.test_suite, t.test_case);
+    ClockDivider4_TestSuite.run_test_suite (t.test_suite, t.test_case);
+    ClockDivider8_TestSuite.run_test_suite (t.test_suite, t.test_case);
 
     t.test_bench_end();
   end

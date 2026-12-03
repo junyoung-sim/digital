@@ -1,11 +1,11 @@
-`ifndef REG_V
-`define REG_V
+`ifndef REGISTERV
+`define REGISTER_V
 
 //==========================================================
-// Reg
+// Register
 //==========================================================
 
-module Reg
+module Register
 #(
   parameter NBITS = 8
 )(
