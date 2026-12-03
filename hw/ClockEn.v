@@ -21,7 +21,6 @@ module ClockEn
     end
 
     else begin : g_div_en
-      
       logic [$clog2(N)-1:0] count;
 
       always_ff @(posedge clk) begin
@@ -32,7 +31,6 @@ module ClockEn
       end
 
       assign en = (count == (N-1));
-
     end
 
   endgenerate
