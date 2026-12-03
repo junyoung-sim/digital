@@ -9,9 +9,9 @@ module ClockDiv
 #(
   parameter N = 2 // N=2^k (k >= 1)
 )(
-  input  clk,
-  input  rst,
-  output clk_out
+  input  logic clk,
+  input  logic rst,
+  output logic clk_out
 );
 
   logic [$clog2(N)-1:0] count;
