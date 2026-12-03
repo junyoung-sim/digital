@@ -88,6 +88,21 @@ module ClockEn_TestSuite
 
   endtask
 
+  task test_case_2_reset();
+    t.test_case_begin( "test_case_2_reset" );
+
+    cycles  = 0;
+    counter = 0;
+
+    while(cycles++ < 10000) begin
+      reset = 1'($urandom(t.seed));
+      check(reset, (counter++ == N-1));
+      if(reset || (counter == N))
+        counter = 0;
+    end
+
+  endtask
+
   //----------------------------------------------------------
   // Test Suite
   //----------------------------------------------------------
@@ -100,6 +115,7 @@ module ClockEn_TestSuite
       t.test_suite_begin( test_suite_name );
 
       if ((test_case <= 0) || (test_case == 1)) test_case_1_simple();
+      if ((test_case <= 0) || (test_case == 2)) test_case_2_reset();
 
       t.test_suite_end();
     end
