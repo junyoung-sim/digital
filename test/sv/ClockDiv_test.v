@@ -81,7 +81,7 @@ module ClockDiv_TestSuite
     counter = 0;
 
     while(cycles++ < 10000) begin
-      check(0, !(counter++ < N/2));
+      check(0, (counter++ >= N/2));
       if(counter == N)
         counter = 0;
     end
@@ -96,7 +96,7 @@ module ClockDiv_TestSuite
 
     while(cycles++ < 10000) begin
       reset = 1'($urandom(t.seed));
-      check(reset, !(counter++ < N/2));
+      check(reset, (counter++ >= N/2));
 
       if(reset || (counter == N))
         counter = 0;
