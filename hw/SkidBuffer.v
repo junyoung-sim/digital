@@ -1,6 +1,67 @@
 `ifndef SKIDBUFFER_V
 `define SKIDBUFFER_V
 
+`include "Mux.v"
+`include "Register.v"
+
+module SkidBufferCtrl
+(
+  input  logic clk,
+  input  logic rst,
+  
+  input  logic recv_val,
+  output logic recv_rdy,
+  output logic send_val,
+  input  logic send_rdy,
+  
+  output logic out_reg_en,
+  output logic buf_reg_en,
+  output logic out_sel
+);
+
+  localparam STATE_EMPTY = 2'b00; // buf_val=0, out_val=0
+  localparam STATE_BUSY  = 2'b01; // buf_val=0, out_val=1
+  localparam STATE_FULL  = 2'b11; // buf_val=1, out_val=1
+
+  // State Transition Logic
+
+  logic [1:0] state;
+  logic [1:0] state_next;
+
+  always_comb begin
+    case(state)
+
+      STATE_EMPTY : state_next = (recv_val ? STATE_BUSY : STATE_EMPTY);
+
+      STATE_BUSY : begin
+        if(recv_val)
+          state_next = (send_rdy ? STATE_BUSY : STATE_FULL);
+        else
+          state_next = (send_rdy ? STATE_EMPTY : STATE_BUSY);
+      end
+
+      STATE_FULL : state_next = (send_rdy ? STATE_BUSY : STATE_FULL);
+
+      default : state_next = STATE_EMPTY;
+
+    endcase
+  end
+
+  Register #(2) state_reg
+  (
+    .clk (),
+    .rst (),
+    .en  (1'b1),
+    .d   (state_next),
+    .q   (state)
+  );
+  
+  // Output Logic
+
+  
+
+endmodule
+
 module SkidBuffer
 #(
   parameter NBITS = 8
@@ -8,14 +69,56 @@ module SkidBuffer
   input  logic             clk,
   input  logic             rst,
 
-  input  logic [NBITS-1:0] in,
-  input  logic             in_val,
-  output logic             in_rdy,
+  input  logic [NBITS-1:0] recv_data,
+  input  logic             recv_val,
+  output logic             recv_rdy,
 
-  output logic [NBITS-1:0] out,
-  output logic             out_val,
-  input  logic             out_rdy
+  output logic [NBITS-1:0] send_data,
+  output logic             send_val,
+  input  logic             send_rdy
 );
+
+  // Control Logic
+
+  logic out_reg_en;
+  logic buf_reg_en;
+  logic out_sel;
+
+  SkidBufferCtrl skid_buffer_ctrl(.*);
+
+  // Data Path
+
+  logic [NBITS-1:0]    buf_reg_data;
+  logic [2][NBITS-1:0] out_mux_in;
+  logic [NBITS-1:0]    out_reg_in;
+
+  Register #(NBITS) buf_reg
+  (
+    .clk (clk),
+    .rst (rst),
+    .en  (buf_reg_en),
+    .d   (recv_data),
+    .q   (buf_reg_data)
+  );
+
+  assign out_mux_in[0] = recv_data;
+  assign out_mux_in[1] = buf_reg_data;
+
+  Mux #(2, NBITS) out_mux
+  (
+    .in  (out_mux_in),
+    .sel (out_sel),
+    .out (out_reg_in)
+  );
+
+  Register #(NBITS) out_reg
+  (
+    .clk (clk),
+    .rst (rst),
+    .en  (out_reg_en),
+    .d   (out_reg_in),
+    .q   (send_data)
+  );
 
 endmodule
 
