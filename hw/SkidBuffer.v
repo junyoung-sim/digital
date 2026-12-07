@@ -58,7 +58,36 @@ module SkidBufferCtrl
   
   // Output Logic
 
-  
+  assign recv_rdy = (state != STATE_STALL);
+  assign send_val = (state != STATE_EMPTY);
+
+  always_comb begin
+    case(state)
+
+      STATE_EMPTY : begin
+        out_reg_en = recv_val;
+        buf_reg_en = 1'b0;
+      end
+
+      STATE_BUSY : begin
+        out_reg_en = (recv_val & send_rdy);
+        buf_reg_en = (recv_val & ~send_rdy);
+      end
+
+      STATE_STALL : begin
+        out_reg_en = send_rdy;
+        buf_reg_en = 1'b0;
+      end
+
+      default : begin
+        out_reg_en = recv_val;
+        buf_reg_en = 1'b0;
+      end
+
+    endcase
+  end
+
+  assign out_sel = ((state == STATE_STALL) & send_rdy);
 
 endmodule
 
