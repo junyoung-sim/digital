@@ -49,8 +49,8 @@ module SkidBufferCtrl
 
   Register #(2) state_reg
   (
-    .clk (),
-    .rst (),
+    .clk (clk),
+    .rst (rst),
     .en  (1'b1),
     .d   (state_next),
     .q   (state)
