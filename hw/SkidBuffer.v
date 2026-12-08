@@ -58,7 +58,7 @@ module SkidBufferCtrl
   
   // Output Logic
 
-  assign recv_rdy = (state != STATE_STALL);
+  assign recv_rdy = (state != STATE_FULL);
   assign send_val = (state != STATE_EMPTY);
 
   always_comb begin
@@ -74,7 +74,7 @@ module SkidBufferCtrl
         buf_reg_en = (recv_val & ~send_rdy);
       end
 
-      STATE_STALL : begin
+      STATE_FULL : begin
         out_reg_en = send_rdy;
         buf_reg_en = 1'b0;
       end
@@ -87,7 +87,7 @@ module SkidBufferCtrl
     endcase
   end
 
-  assign out_sel = ((state == STATE_STALL) & send_rdy);
+  assign out_sel = ((state == STATE_FULL) & send_rdy);
 
 endmodule
 
