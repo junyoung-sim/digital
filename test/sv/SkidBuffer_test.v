@@ -131,9 +131,11 @@ module SkidBuffer_TestSuite
     //    recv_data   recv_val recv_rdy send_data   send_val send_rdy
     check('haaaaaaaa, 1,       1,       'h00000000, 0,       0);
     check('hbbbbbbbb, 1,       1,       'haaaaaaaa, 1,       0);
-    check('h00000000, 0,       0,       'haaaaaaaa, 1,       1);
-    check('h00000000, 0,       1,       'hbbbbbbbb, 1,       1);
-    check('h00000000, 0,       1,       'hbbbbbbbb, 0,       1);
+    check('hcccccccc, 1,       0,       'haaaaaaaa, 1,       0);
+    check('hcccccccc, 1,       0,       'haaaaaaaa, 1,       1);
+    check('hcccccccc, 1,       1,       'hbbbbbbbb, 1,       1);
+    check('h00000000, 0,       1,       'hcccccccc, 1,       1);
+    check('h00000000, 0,       1,       'hcccccccc, 0,       1);
 
   endtask
 
