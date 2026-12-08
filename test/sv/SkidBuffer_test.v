@@ -95,13 +95,45 @@ module SkidBuffer_TestSuite
   // Test Cases
   //----------------------------------------------------------
 
-
-
   task test_case_1_reset();
     t.test_case_begin( "test_case_1_reset" );
 
     //    recv_data   recv_val recv_rdy send_data   send_val send_rdy
     check('hffffffff, 0,       1,       'h00000000, 0,       1);
+
+  endtask
+
+  task test_case_2_simple();
+    t.test_case_begin( "test_case_2_simple" );
+
+    //    recv_data   recv_val recv_rdy send_data   send_val send_rdy
+    check('hffffffff, 1,       1,       'h00000000, 0,       1);
+    check('h00000000, 0,       1,       'hffffffff, 1,       1);
+    check('h00000000, 0,       1,       'hffffffff, 0,       1);
+
+  endtask
+
+  task test_case_3_hold();
+    t.test_case_begin( "test_case_3_hold" );
+
+    //    recv_data   recv_val recv_rdy send_data   send_val send_rdy
+    check('hffffffff, 1,       1,       'h00000000, 0,       1);
+    check('h00000000, 0,       1,       'hffffffff, 1,       0);
+    check('h00000000, 0,       1,       'hffffffff, 1,       0);
+    check('h00000000, 0,       1,       'hffffffff, 1,       1);
+    check('h00000000, 0,       1,       'hffffffff, 0,       0);
+
+  endtask
+
+  task test_case_4_buffer();
+    t.test_case_begin( "test_case_4_buffer" );
+
+    //    recv_data   recv_val recv_rdy send_data   send_val send_rdy
+    check('haaaaaaaa, 1,       1,       'h00000000, 0,       0);
+    check('hbbbbbbbb, 1,       1,       'haaaaaaaa, 1,       0);
+    check('h00000000, 0,       0,       'haaaaaaaa, 1,       1);
+    check('h00000000, 0,       1,       'hbbbbbbbb, 1,       1);
+    check('h00000000, 0,       1,       'hbbbbbbbb, 0,       1);
 
   endtask
 
@@ -117,6 +149,9 @@ module SkidBuffer_TestSuite
       t.test_suite_begin( test_suite_name );
 
       if ((test_case <= 0) || (test_case == 1)) test_case_1_reset();
+      if ((test_case <= 0) || (test_case == 2)) test_case_2_simple();
+      if ((test_case <= 0) || (test_case == 3)) test_case_3_hold();
+      if ((test_case <= 0) || (test_case == 4)) test_case_4_buffer();
 
       t.test_suite_end();
     end
