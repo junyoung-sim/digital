@@ -19,6 +19,9 @@ module SkidBufferCtrl
   output logic out_sel
 );
 
+  localparam OUT_VAL = 0; // buf val bit index
+  localparam BUF_VAL = 1; // out val bit index
+
   localparam STATE_EMPTY = 2'b00; // buf_val=0, out_val=0
   localparam STATE_BUSY  = 2'b01; // buf_val=0, out_val=1
   localparam STATE_FULL  = 2'b11; // buf_val=1, out_val=1
@@ -58,8 +61,8 @@ module SkidBufferCtrl
   
   // Output Logic
 
-  assign recv_rdy = (state != STATE_FULL);
-  assign send_val = (state != STATE_EMPTY);
+  assign recv_rdy = ~state[BUF_VAL];
+  assign send_val = state[OUT_VAL];
 
   always_comb begin
     case(state)
@@ -87,7 +90,7 @@ module SkidBufferCtrl
     endcase
   end
 
-  assign out_sel = ((state == STATE_FULL) & send_rdy);
+  assign out_sel = (state[BUF_VAL] & state[OUT_VAL]);
 
 endmodule
 
@@ -117,9 +120,9 @@ module SkidBuffer
 
   // Data Path
 
-  logic [NBITS-1:0]    buf_reg_data;
-  logic [2][NBITS-1:0] out_mux_in;
-  logic [NBITS-1:0]    out_reg_in;
+  logic [NBITS-1:0]      buf_reg_data;
+  logic [1:0][NBITS-1:0] out_mux_in;
+  logic [NBITS-1:0]      out_reg_in;
 
   Register #(NBITS) buf_reg
   (

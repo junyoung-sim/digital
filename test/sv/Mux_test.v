@@ -27,9 +27,9 @@ module Mux_TestSuite
   // DUT
   //----------------------------------------------------------
 
-  logic [SIZE][NBITS-1:0]  dut_in;
-  logic [$clog2(SIZE)-1:0] dut_sel;
-  logic [NBITS-1:0]        dut_out;
+  logic [SIZE-1:0][NBITS-1:0] dut_in;
+  logic [$clog2(SIZE)-1:0]    dut_sel;
+  logic [NBITS-1:0]           dut_out;
 
   Mux #(SIZE, NBITS) mux_dut
   (
@@ -44,9 +44,9 @@ module Mux_TestSuite
 
   task check
   (
-    logic [SIZE][NBITS-1:0]  in,
-    logic [$clog2(SIZE)-1:0] sel,
-    logic [NBITS-1:0]        out
+    logic [SIZE-1:0][NBITS-1:0] in,
+    logic [$clog2(SIZE)-1:0]    sel,
+    logic [NBITS-1:0]           out
   );
 
     if(!t.failed) begin
@@ -77,8 +77,8 @@ module Mux_TestSuite
   // Test Cases
   //----------------------------------------------------------
 
-  logic [SIZE][NBITS-1:0]  in;
-  logic [$clog2(SIZE)-1:0] sel;
+  logic [SIZE-1:0][NBITS-1:0] in;
+  logic [$clog2(SIZE)-1:0]    sel;
 
   task test_case_1_random();
     t.test_case_begin( "test_case_1_random" );
