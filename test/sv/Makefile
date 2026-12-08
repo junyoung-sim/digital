@@ -17,4 +17,3 @@ $(EXECS): %: %.v
 
 clean:
 	rm -f $(EXECS)
-	rm *.vcd
