@@ -144,6 +144,22 @@ module Top();
   )
   Mux2_8b_TestSuite();
 
+  Mux_TestSuite
+  #(
+    .TEST_SUITE(2),
+    .SIZE(4),
+    .NBITS(8)
+  )
+  Mux4_8b_TestSuite();
+
+  Mux_TestSuite
+  #(
+    .TEST_SUITE(3),
+    .SIZE(8),
+    .NBITS(8)
+  )
+  Mux8_8b_TestSuite();
+
   //----------------------------------------------------------
   // main
   //----------------------------------------------------------
@@ -152,6 +168,8 @@ module Top();
     t.test_bench_begin(`__FILE__);
 
     Mux2_8b_TestSuite.run_test_suite  (t.test_suite, t.test_case);
+    Mux4_8b_TestSuite.run_test_suite  (t.test_suite, t.test_case);
+    Mux8_8b_TestSuite.run_test_suite  (t.test_suite, t.test_case);
 
     t.test_bench_end();
   end
