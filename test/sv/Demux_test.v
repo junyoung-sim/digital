@@ -57,7 +57,16 @@ module Demux_TestSuite
       #8;
   
       if(t.n != 0) begin
-        
+        $write("%3d : in=%h sel=%h out={ ",
+          t.cycles, dut_in, dut_sel);
+        for(int i = 0; i < SIZE; i++) begin
+          $write("%h ", dut_out[i]);
+        end
+        $write("} ({ ");
+        for(int i = 0; i < SIZE; i++) begin
+          $write("%h ", out[i]);
+        end
+        $write("})\n");
       end
 
       for(int i = 0; i < SIZE; i++)
@@ -73,12 +82,23 @@ module Demux_TestSuite
   // Test Cases
   //----------------------------------------------------------
 
-
+  logic [NBITS-1:0]           in;
+  logic [$clog2(SIZE)-1:0]    sel;
+  logic [SIZE-1:0][NBITS-1:0] out;
 
   task test_case_1_random();
     t.test_case_begin( "test_case_1_random" );
 
-    
+    for(int n = 0; n < 10000; n++) begin
+      in  = NBITS'($urandom(t.seed));
+      sel = $clog2(SIZE)'($urandom(t.seed));
+
+      for(int i = 0; i < SIZE; i++) begin
+        out[i] = ((sel == $clog2(SIZE)'(i)) ? in : '0);
+      end
+
+      check(in, sel, out);
+    end
 
   endtask
 
