@@ -4,6 +4,10 @@
 `include "Mux.v"
 `include "Register.v"
 
+//==========================================================
+// Skid Buffer Control Logic
+//==========================================================
+
 module SkidBufferCtrl
 (
   input  logic clk,
@@ -93,6 +97,10 @@ module SkidBufferCtrl
   assign out_sel = (state[BUF_VAL] & state[OUT_VAL]);
 
 endmodule
+
+//==========================================================
+// Skid Buffer (Registered Two-Entry Valid/Ready)
+//==========================================================
 
 module SkidBuffer
 #(
