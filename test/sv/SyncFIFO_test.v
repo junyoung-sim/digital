@@ -69,7 +69,7 @@ module SyncFIFO_TestSuite
       #8;
   
       if(t.n != 0) begin
-        $write("%3d : wen=%b ren=%b d=%h |",
+        $write("%3d : wen=%b ren=%b d=%h | ",
           t.cycles, dut_wen, dut_ren, dut_d);
         $write("q=%h (%h) full=%b (%b) empty=%b (%b)\n",
           dut_q, q, dut_full, full, dut_empty, empty);
@@ -91,10 +91,96 @@ module SyncFIFO_TestSuite
   // Test Cases
   //----------------------------------------------------------
 
-  task test_case_1_simple();
-    t.test_case_begin( "test_case_1_simple" );
+  logic wen;
+  logic ren;
+  logic full;
+  logic empty;
 
+  int depth;
+
+  int iostream [10000];
+
+  task test_case_1_simple_rw_ptr_step();
+    t.test_case_begin( "test_case_1_simple_rw_ptr_step" );
+
+    //    wen ren  d   q  full empty
+    check( 1,  0, 'x, 'x,  0,   1 );
+    check( 1,  0, 'x, 'x,  0,   0 );
+    check( 1,  0, 'x, 'x,  0,   0 );
+    check( 1,  0, 'x, 'x,  0,   0 );
+    check( 1,  0, 'x, 'x,  0,   0 );
+    check( 1,  0, 'x, 'x,  0,   0 );
+    check( 1,  0, 'x, 'x,  0,   0 );
+    check( 1,  0, 'x, 'x,  0,   0 );
+    check( 1,  0, 'x, 'x,  0,   0 );
+    check( 1,  0, 'x, 'x,  0,   0 );
+    check( 1,  0, 'x, 'x,  0,   0 );
+    check( 1,  0, 'x, 'x,  0,   0 );
+    check( 1,  0, 'x, 'x,  0,   0 );
+    check( 1,  0, 'x, 'x,  0,   0 );
+    check( 1,  0, 'x, 'x,  0,   0 );
+    check( 1,  0, 'x, 'x,  0,   0 );
+    check( 0,  1, 'x, 'x,  1,   0 );
+    check( 0,  1, 'x, 'x,  0,   0 );
+    check( 0,  1, 'x, 'x,  0,   0 );
+    check( 0,  1, 'x, 'x,  0,   0 );
+    check( 0,  1, 'x, 'x,  0,   0 );
+    check( 0,  1, 'x, 'x,  0,   0 );
+    check( 0,  1, 'x, 'x,  0,   0 );
+    check( 0,  1, 'x, 'x,  0,   0 );
+    check( 0,  1, 'x, 'x,  0,   0 );
+    check( 0,  1, 'x, 'x,  0,   0 );
+    check( 0,  1, 'x, 'x,  0,   0 );
+    check( 0,  1, 'x, 'x,  0,   0 );
+    check( 0,  1, 'x, 'x,  0,   0 );
+    check( 0,  1, 'x, 'x,  0,   0 );
+    check( 0,  1, 'x, 'x,  0,   0 );
+    check( 0,  1, 'x, 'x,  0,   0 );
+    check( 0,  1, 'x, 'x,  0,   1 );
+    check( 0,  1, 'x, 'x,  0,   1 );
+    check( 0,  1, 'x, 'x,  0,   1 );
+
+  endtask
+
+  task test_case_2_random_rw_ptr_step();
+    t.test_case_begin( "test_case_2_random_rw_ptr_step" );
+
+    full  = 1'b0;
+    empty = 1'b1;
+    depth = 0;
+
+    for(int i = 0; i < 10000; i++) begin
+
+      wen = 1'($urandom(t.seed));
+      ren = 1'($urandom(t.seed));
+
+      check(wen, ren, 'x, 'x, full, empty);
+
+      depth += (wen & ~full);
+      depth -= (ren & ~empty);
+
+      full  = 1'(depth == DEPTH);
+      empty = 1'(depth == 0);
+
+    end
+
+  endtask
+
+  task test_case_3_simple_rw();
+    t.test_case_begin( "test_case_3_simple_rw" );
+
+    for(int i = 0; i < DEPTH; i++)
+      iostream[i] = i;
+
+    for(int i = 0; i < DEPTH; i++)
+      check(1, 0, iostream[i], 0, 0, (i == 0));
     
+    check( 0, 0, 'x, 0, 1, 0 );
+
+    for(int i = 0; i < DEPTH; i++)
+      check( 0, 1, 'x, iostream[i], (i == 0), 0 );
+    
+    check( 0,  0, 'x, 0,  0, 1 );
 
   endtask
 
@@ -109,7 +195,9 @@ module SyncFIFO_TestSuite
       $sformat( test_suite_name, "SyncFIFO(.DEPTH(%0d).NBITS(%0d))", DEPTH, NBITS );
       t.test_suite_begin( test_suite_name );
 
-      if ((test_case <= 0) || (test_case == 1)) test_case_1_simple();
+      if ((test_case <= 0) || (test_case == 1)) test_case_1_simple_rw_ptr_step();
+      if ((test_case <= 0) || (test_case == 2)) test_case_2_random_rw_ptr_step();
+      if ((test_case <= 0) || (test_case == 3)) test_case_3_simple_rw();
 
       t.test_suite_end();
     end
