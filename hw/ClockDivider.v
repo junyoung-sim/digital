@@ -1,5 +1,5 @@
 `ifndef CLOCKDIVIDER_V
-`define CLOCKDIV_V
+`define CLOCKDIVIDER_V
 
 //==========================================================
 // Clock Divider
