@@ -55,19 +55,38 @@ module Serializer_TestSuite
 
   task check
   (
-    
+    logic [SIZE-1:0][NBITS-1:0] recv_data,
+    logic                       recv_val,
+    logic                       recv_rdy,
+
+    logic [NBITS-1:0]           send_data,
+    logic                       send_val,
+    logic                       send_rdy
   );
 
     if(!t.failed) begin
 
-      
+      dut_recv_data = recv_data;
+      dut_recv_val  = recv_val;
+
+      dut_send_rdy = send_rdy;
 
       #8;
   
       if(t.n != 0) begin
+        $write("%3d : recv_data={ ", t.cycles);
+        for(int i = SIZE-1; i >= 0; i--) begin
+          $write("%h ", recv_data[i]);
+        end
+        $write("} recv_val=%b recv_rdy=%b (%b) | ",
+          dut_recv_val, dut_recv_rdy, recv_rdy);
+        $write("send_data=%h (%h) send_val=%b (%b) send_rdy=%b\n",
+          dut_send_data, send_data, dut_send_val, send_val, dut_send_rdy);
       end
 
-      
+      `CHECK_EQ( dut_recv_rdy,  recv_rdy  );
+      `CHECK_EQ( dut_send_data, send_data );
+      `CHECK_EQ( dut_send_val,  send_val  );
       
       #2;
 
@@ -79,12 +98,31 @@ module Serializer_TestSuite
   // Test Cases
   //----------------------------------------------------------
 
-  
+  logic [SIZE-1:0][NBITS-1:0] recv_data;
+  logic                       recv_val;
+  logic                       recv_rdy;
+
+  logic [NBITS-1:0]           send_data;
+  logic                       send_val;
+  logic                       send_rdy;
 
   task test_case_1_simple();
     t.test_case_begin( "test_case_1_simple" );
 
+    for(int i = 0; i < SIZE; i++) begin
+      recv_data[i] = NBITS'(i);
+    end
+
+    //     recv_data recv_val recv_rdy send_data send_val send_rdy
+    check( recv_data,   1,       1,       '0,       0,       1     );
     
+    for(int i = 0; i < SIZE; i++) begin
+      //     recv_data recv_val recv_rdy send_data send_val send_rdy
+      check(    '0,       0,       0,    NBITS'(i),   1,       1     );
+    end
+
+    //     recv_data recv_val recv_rdy send_data send_val send_rdy
+    check(    '0,       0,       1,       '0,       0,       1     );
 
   endtask
 
