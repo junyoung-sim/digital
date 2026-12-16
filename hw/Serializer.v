@@ -4,6 +4,10 @@
 `include "Mux.v"
 `include "Register.v"
 
+//==========================================================
+// Serializer Control Logic
+//==========================================================
+
 module SerializerCtrl
 #(
   parameter SIZE = 8
@@ -17,7 +21,7 @@ module SerializerCtrl
   input  logic                    send_rdy,
 
   output logic                    data_reg_en,
-  output logic [$clog2(SIZE)-1:0] out_mux_sel,
+  output logic [$clog2(SIZE)-1:0] out_mux_sel
 );
 
   localparam STATE_IDLE = 1'b0;
@@ -66,7 +70,7 @@ module SerializerCtrl
       end
 
       STATE_BUSY : begin
-        recv_rdy    = 1'b0
+        recv_rdy    = 1'b0;
         send_val    = 1'b1;
         data_reg_en = 1'b0;
       end
@@ -91,9 +95,13 @@ module SerializerCtrl
 
 endmodule
 
+//==========================================================
+// Serializer
+//==========================================================
+
 module Serializer
 #(
-  parameter SIZE  = 8
+  parameter SIZE  = 8,
   parameter NBITS = 8
 )(
   input  logic                       clk,
@@ -113,7 +121,7 @@ module Serializer
   logic                    data_reg_en;
   logic [$clog2(SIZE)-1:0] out_mux_sel;
 
-  SerializerCtrl ser_ctrl(.*);
+  SerializerCtrl #(SIZE) ser_ctrl(.*);
 
   // Data Path
 
