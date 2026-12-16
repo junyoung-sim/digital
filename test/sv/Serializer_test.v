@@ -126,6 +126,47 @@ module Serializer_TestSuite
 
   endtask
 
+  int c = 0;
+  task test_case_2_random();
+    t.test_case_begin( "test_case_2_random" );
+
+    for(int T = 0; T < 100; T++) begin
+
+      c = 0;
+
+      for(int i = 0; i < SIZE; i++) begin
+        recv_data[i] = NBITS'($urandom(t.seed));
+      end
+
+      recv_val = '0;
+      while(!recv_val) begin
+        for(int k = 0; k < 10; k++) begin
+          recv_val = 1'($urandom(t.seed));
+        end
+        //     recv_data  recv_val recv_rdy send_data send_val send_rdy
+        check( recv_data, recv_val,   1,       'x,       0,       'x    );
+      end
+
+      send_rdy = '0;
+      while(c < SIZE) begin
+        for(int k = 0; k < 10; k++) begin
+          send_rdy = 1'($urandom(t.seed));
+        end
+        send_data = recv_data[c];
+        //     recv_data  recv_val recv_rdy send_data send_val send_rdy
+        check(    'x,        0,       0,    send_data,   1,    send_rdy );
+        c += send_rdy;
+      end
+
+      //     recv_data recv_val recv_rdy send_data send_val send_rdy
+      check(    'x,       0,       1,       'x,       0,       'x    );
+      check(    'x,       0,       1,       'x,       0,       'x    );
+      check(    'x,       0,       1,       'x,       0,       'x    );
+
+    end
+
+  endtask
+
   //----------------------------------------------------------
   // Test Suite
   //----------------------------------------------------------
@@ -138,6 +179,7 @@ module Serializer_TestSuite
       t.test_suite_begin( test_suite_name );
 
       if ((test_case <= 0) || (test_case == 1)) test_case_1_simple();
+      if ((test_case <= 0) || (test_case == 2)) test_case_2_random();
 
       t.test_suite_end();
     end
