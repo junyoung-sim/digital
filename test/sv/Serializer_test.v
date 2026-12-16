@@ -130,7 +130,7 @@ module Serializer_TestSuite
   task test_case_2_random();
     t.test_case_begin( "test_case_2_random" );
 
-    for(int T = 0; T < 100; T++) begin
+    for(int T = 0; T < 1000; T++) begin
 
       c = 0;
 
