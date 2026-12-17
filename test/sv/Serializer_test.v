@@ -140,18 +140,14 @@ module Serializer_TestSuite
 
       recv_val = '0;
       while(!recv_val) begin
-        for(int k = 0; k < 10; k++) begin
-          recv_val = 1'($urandom(t.seed));
-        end
+        recv_val = 1'($urandom(t.seed));
         //     recv_data  recv_val recv_rdy send_data send_val send_rdy
         check( recv_data, recv_val,   1,       'x,       0,       'x    );
       end
 
       send_rdy = '0;
       while(c < SIZE) begin
-        for(int k = 0; k < 10; k++) begin
-          send_rdy = 1'($urandom(t.seed));
-        end
+        send_rdy  = 1'($urandom(t.seed));
         send_data = recv_data[c];
         //     recv_data  recv_val recv_rdy send_data send_val send_rdy
         check(    'x,        0,       0,    send_data,   1,    send_rdy );
@@ -216,6 +212,46 @@ module Top();
   )
   Serializer_4x8b_TestSuite();
 
+  Serializer_TestSuite
+  #(
+    .TEST_SUITE(2),
+    .SIZE(8),
+    .NBITS(8)
+  )
+  Serializer_8x8b_TestSuite();
+
+  Serializer_TestSuite
+  #(
+    .TEST_SUITE(3),
+    .SIZE(4),
+    .NBITS(16)
+  )
+  Serializer_4x16b_TestSuite();
+
+  Serializer_TestSuite
+  #(
+    .TEST_SUITE(4),
+    .SIZE(8),
+    .NBITS(16)
+  )
+  Serializer_8x16b_TestSuite();
+
+  Serializer_TestSuite
+  #(
+    .TEST_SUITE(5),
+    .SIZE(4),
+    .NBITS(32)
+  )
+  Serializer_4x32b_TestSuite();
+
+  Serializer_TestSuite
+  #(
+    .TEST_SUITE(6),
+    .SIZE(8),
+    .NBITS(32)
+  )
+  Serializer_8x32b_TestSuite();
+
   //----------------------------------------------------------
   // main
   //----------------------------------------------------------
@@ -224,6 +260,11 @@ module Top();
     t.test_bench_begin(`__FILE__);
 
     Serializer_4x8b_TestSuite.run_test_suite  (t.test_suite, t.test_case);
+    Serializer_8x8b_TestSuite.run_test_suite  (t.test_suite, t.test_case);
+    Serializer_4x16b_TestSuite.run_test_suite (t.test_suite, t.test_case);
+    Serializer_8x16b_TestSuite.run_test_suite (t.test_suite, t.test_case);
+    Serializer_4x32b_TestSuite.run_test_suite (t.test_suite, t.test_case);
+    Serializer_8x32b_TestSuite.run_test_suite (t.test_suite, t.test_case);
 
     t.test_bench_end();
   end
