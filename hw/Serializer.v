@@ -87,7 +87,7 @@ module SerializerCtrl
   Register #($clog2(SIZE)) out_mux_counter
   (
     .clk (clk),
-    .rst (rst | ((out_mux_sel == SIZE-1) & send_rdy)),
+    .rst (rst | ((state == STATE_BUSY) & (state_next == STATE_IDLE))),
     .en  ((state == STATE_BUSY) & send_rdy),
     .d   (out_mux_sel + 1'b1),
     .q   (out_mux_sel)
