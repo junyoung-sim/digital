@@ -17,7 +17,7 @@ module DeserializerCtrl
   input  logic                       recv_val,
   output logic                       recv_rdy,
   output logic                       send_val,
-  input  logic                       send_rdy
+  input  logic                       send_rdy,
 
   output logic [SIZE-1:0]            data_reg_en
 );
@@ -27,17 +27,20 @@ module DeserializerCtrl
 
   // State Transition Logic
 
-  logic state;
-  logic state_next;
+  logic  state;
+  logic  state_next;
+  logic  data_reg_msb;
+  
+  assign data_reg_msb = data_reg_en[SIZE-1];
 
   always_comb begin
     case(state)
 
       STATE_BUSY : begin
-        if(data_reg_en[SIZE-1] == 1'b1)
+        if(data_reg_msb == 1'b1)
           state_next = (recv_val ? STATE_DONE : STATE_BUSY);
         else
-          state_next = STATE_DONE;
+          state_next = STATE_BUSY;
       end
 
       STATE_DONE : state_next = (send_rdy ? STATE_BUSY : STATE_DONE);
@@ -46,6 +49,15 @@ module DeserializerCtrl
 
     endcase
   end
+
+  Register #(1) state_reg
+  (
+    .clk (clk),
+    .rst (rst),
+    .en  (1'b1),
+    .d   (state_next),
+    .q   (state)
+  );
 
   // Output Logic
 
@@ -117,4 +129,4 @@ module Deserializer
 
 endmodule
 
-`define
+`endif
