@@ -25,4 +25,29 @@ module Register
 
 endmodule
 
+//==========================================================
+// Bitwise Left Shift Register
+//==========================================================
+
+module LShiftRegister
+#(
+  parameter NBITS   = 8,
+  parameter RST_VAL = 0
+)(
+  input  logic             clk,
+  input  logic             rst,
+  input  logic             en,
+  input  logic             d,
+  output logic [NBITS-1:0] q
+);
+
+  always_ff @(posedge clk) begin
+    if(rst)
+      q <= NBITS'(RST_VAL);
+    else
+      q <= (en ? {q[NBITS-2:0], d} : q);
+  end
+
+endmodule
+
 `endif
