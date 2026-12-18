@@ -38,12 +38,12 @@ module DeserializerCtrl
     .RST_VAL (1)
   ) data_reg_sel_lsr (
     .clk (clk),
-    .rst (rst | ((state == STATE_DONE) & (state_next == STATE_BUSY))),
+    .rst (rst | ((state == STATE_DONE) & send_rdy)),
     .en  ((state == STATE_BUSY) & recv_val),
     .d   (1'b0),
     .q   (data_reg_sel)
   );
-  
+
   assign data_reg_sel_msb = data_reg_sel[SIZE-1];
 
   // State Transition Logic
