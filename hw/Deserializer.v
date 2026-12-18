@@ -25,19 +25,34 @@ module DeserializerCtrl
   localparam STATE_BUSY = 1'b0;
   localparam STATE_DONE = 1'b1;
 
-  // State Transition Logic
+  logic state;
+  logic state_next;
 
-  logic  state;
-  logic  state_next;
-  logic  data_reg_msb;
+  // One-Hot Register Selection
+
+  logic [SIZE-1:0] data_reg_sel;
+  logic            data_reg_sel_msb;
+
+  LShiftRegister #(
+    .NBITS   (SIZE),
+    .RST_VAL (1)
+  ) data_reg_sel_lsr (
+    .clk (clk),
+    .rst (rst | ((state == STATE_DONE) & (state_next == STATE_BUSY))),
+    .en  ((state == STATE_BUSY) & recv_val),
+    .d   (1'b0),
+    .q   (data_reg_sel)
+  );
   
-  assign data_reg_msb = data_reg_en[SIZE-1];
+  assign data_reg_sel_msb = data_reg_sel[SIZE-1];
+
+  // State Transition Logic
 
   always_comb begin
     case(state)
 
       STATE_BUSY : begin
-        if(data_reg_msb == 1'b1)
+        if(data_reg_sel_msb == 1'b1)
           state_next = (recv_val ? STATE_DONE : STATE_BUSY);
         else
           state_next = STATE_BUSY;
@@ -61,17 +76,6 @@ module DeserializerCtrl
 
   // Output Logic
 
-  LShiftRegister #(
-    .NBITS   (SIZE),
-    .RST_VAL (1)
-  ) en_reg (
-    .clk (clk),
-    .rst (rst | ((state == STATE_DONE) & (state_next == STATE_BUSY))),
-    .en  ((state == STATE_BUSY) & recv_val),
-    .d   (1'b0),
-    .q   (data_reg_en)
-  );
-
   always_comb begin
     case(state)
 
@@ -81,6 +85,8 @@ module DeserializerCtrl
 
     endcase
   end
+
+  assign data_reg_en = data_reg_sel & {(SIZE){recv_val}};
 
 endmodule
 

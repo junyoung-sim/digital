@@ -117,12 +117,15 @@ module Deserializer_TestSuite
     t.test_case_begin( "test_case_1_simple" );
 
     for(int i = 0; i < SIZE; i++) begin
-      recv_data = NBITS'(i);
-      //     recv_data recv_val recv_rdy send_data send_val send_rdy
-      check( recv_data,   1,       1,       'x,       0,       'x    );
+      send_data[i] = '0;
     end
 
     for(int i = 0; i < SIZE; i++) begin
+      recv_data = NBITS'(i);
+      
+      //     recv_data recv_val recv_rdy send_data send_val send_rdy
+      check( recv_data,   1,       1,    send_data,       0,       'x    );
+
       send_data[i] = NBITS'(i);
     end
 
@@ -135,7 +138,40 @@ module Deserializer_TestSuite
   task test_case_2_random();
     t.test_case_begin( "test_case_2_random" );
 
-    
+    for(int i = 0; i < SIZE; i++) begin
+      send_data[i] = '0;
+    end
+
+    for(int T = 0; T < 1000; T++) begin
+
+      for(int i = 0; i < SIZE; i++) begin
+        recv_data = NBITS'($urandom(t.seed));
+        recv_val  = '0;
+
+        while(!recv_val) begin
+          recv_val = 1'($urandom(t.seed));
+
+          //     recv_data  recv_val recv_rdy send_data send_val send_rdy
+          check( recv_data, recv_val,   1,    send_data,   0,       'x    );
+
+          send_data[i] = (recv_val ? recv_data : send_data[i]);
+        end
+      end
+
+      send_rdy = '0;
+
+      while(!send_rdy) begin
+        send_rdy = 1'($urandom(t.seed));
+        //     recv_data recv_val recv_rdy send_data send_val send_rdy
+        check(    'x,       0,       0,    send_data,   1,    send_rdy );
+      end
+
+      //     recv_data recv_val recv_rdy send_data send_val send_rdy
+      check(    'x,       0,       1,    send_data,   0,       'x    );
+      check(    'x,       0,       1,    send_data,   0,       'x    );
+      check(    'x,       0,       1,    send_data,   0,       'x    );
+
+    end
 
   endtask
 
@@ -188,6 +224,46 @@ module Top();
   )
   Deserializer_4x8b_TestSuite();
 
+  Deserializer_TestSuite
+  #(
+    .TEST_SUITE(2),
+    .SIZE(8),
+    .NBITS(8)
+  )
+  Deserializer_8x8b_TestSuite();
+
+  Deserializer_TestSuite
+  #(
+    .TEST_SUITE(3),
+    .SIZE(4),
+    .NBITS(16)
+  )
+  Deserializer_4x16b_TestSuite();
+
+  Deserializer_TestSuite
+  #(
+    .TEST_SUITE(4),
+    .SIZE(8),
+    .NBITS(16)
+  )
+  Deserializer_8x16b_TestSuite();
+
+  Deserializer_TestSuite
+  #(
+    .TEST_SUITE(5),
+    .SIZE(4),
+    .NBITS(32)
+  )
+  Deserializer_4x32b_TestSuite();
+
+  Deserializer_TestSuite
+  #(
+    .TEST_SUITE(6),
+    .SIZE(8),
+    .NBITS(32)
+  )
+  Deserializer_8x32b_TestSuite();
+
   //----------------------------------------------------------
   // main
   //----------------------------------------------------------
@@ -196,6 +272,11 @@ module Top();
     t.test_bench_begin(`__FILE__);
 
     Deserializer_4x8b_TestSuite.run_test_suite  (t.test_suite, t.test_case);
+    Deserializer_8x8b_TestSuite.run_test_suite  (t.test_suite, t.test_case);
+    Deserializer_4x16b_TestSuite.run_test_suite (t.test_suite, t.test_case);
+    Deserializer_8x16b_TestSuite.run_test_suite (t.test_suite, t.test_case);
+    Deserializer_4x32b_TestSuite.run_test_suite (t.test_suite, t.test_case);
+    Deserializer_8x32b_TestSuite.run_test_suite (t.test_suite, t.test_case);
 
     t.test_bench_end();
   end
