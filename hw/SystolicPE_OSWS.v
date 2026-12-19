@@ -41,9 +41,9 @@ module SystolicPE_OSWS
 
   // Weight Selection
 
-  logic [NBITS-1:0]      ws;       // weight stationary
-  logic [NBITS-1:0]      w_op;     // weight operand (selected)
-  logic [1:0][NBITS-1:0] w_mux_in; // weight mux inputs
+  logic [NBITS-1:0]      ws;
+  logic [NBITS-1:0]      w_op;
+  logic [1:0][NBITS-1:0] w_mux_in;
 
   assign w_mux_in[OS] = in_north;
   assign w_mux_in[WS] = ws;
@@ -77,10 +77,10 @@ module SystolicPE_OSWS
 
   // Accumulator
 
-  logic [NBITS-1:0]      os;         // output stationary
-  logic [NBITS-1:0]      ps_in;      // partial sum input
-  logic [NBITS-1:0]      ps_out;     // partial sum output
-  logic [1:0][NBITS-1:0] acc_mux_in; // accumulator mux inputs
+  logic [NBITS-1:0]      os;
+  logic [NBITS-1:0]      ps_in;
+  logic [NBITS-1:0]      ps_out;
+  logic [1:0][NBITS-1:0] acc_mux_in;
 
   assign acc_mux_in[OS] = os;
   assign acc_mux_in[WS] = in_north;
@@ -113,9 +113,9 @@ module SystolicPE_OSWS
   logic [NBITS-1:0]      out_south_in;
   logic [3:0][NBITS-1:0] out_south_mux_in;
 
-  assign out_south_mux_in[0] = in_north; // weight drain
-  assign out_south_mux_in[1] = ps_out;   // partial sum drain
-  assign out_south_mux_in[2] = os;       // output stationary drain
+  assign out_south_mux_in[0] = in_north;
+  assign out_south_mux_in[1] = ps_out;
+  assign out_south_mux_in[2] = os;
   assign out_south_mux_in[3] = '0;
 
   Mux #(4, NBITS) out_south_mux
