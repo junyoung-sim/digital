@@ -11,15 +11,15 @@ module DeserializerCtrl
 #(
   parameter SIZE = 8
 )(
-  input  logic                       clk,
-  input  logic                       rst,
+  input  logic            clk,
+  input  logic            rst,
 
-  input  logic                       recv_val,
-  output logic                       recv_rdy,
-  output logic                       send_val,
-  input  logic                       send_rdy,
+  input  logic            recv_val,
+  output logic            recv_rdy,
+  output logic            send_val,
+  input  logic            send_rdy,
 
-  output logic [SIZE-1:0]            data_reg_en
+  output logic [SIZE-1:0] data_reg_en
 );
 
   localparam STATE_BUSY = 1'b0;
