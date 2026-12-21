@@ -102,7 +102,7 @@ module WS_MAC_2x2
 
   logic [1:0] xw_reg_en;
 
-  WS_MAC_2x2_Ctrl ws_mac_2x2_ctrl(.*);
+  //WS_MAC_2x2_Ctrl ws_mac_2x2_ctrl(.*);
 
   // Data Path
 
@@ -110,13 +110,13 @@ module WS_MAC_2x2
   logic [3:0][NBITS-1:0] pe_x_out_unused;
   logic [3:0][NBITS-1:0] pe_xw;
 
-  logic [NBITS-1:0] sum_left;
-  logic [NBITS-1:0] sum_right;
+  logic [NBITS-1:0] sum_west;
+  logic [NBITS-1:0] sum_east;
 
   genvar i;
   generate 
     for(i = 0; i <= 1; i++) begin : g_pe
-      WS_MAC_2x2_PE #(NBITS) pe_left
+      WS_MAC_2x2_PE #(NBITS) pe_west
       (
         .clk      (clk),
         .rst      (rst),
@@ -128,7 +128,7 @@ module WS_MAC_2x2
         .x_out    ({pe_x_out_unused[i], pe_x_out[i]}),
         .xw_out   (pe_xw[i])
       );
-      WS_MAC_2x2_PE #(NBITS) pe_right
+      WS_MAC_2x2_PE #(NBITS) pe_east
       (
         .clk      (clk),
         .rst      (rst),
@@ -147,14 +147,14 @@ module WS_MAC_2x2
   (
     .op0 (pe_xw[0]),
     .op1 (pe_xw[1]),
-    .sum (sum_left)
+    .sum (sum_west)
   );
 
   Adder #(NBITS) adder_right
   (
     .op0 (pe_xw[2]),
     .op1 (pe_xw[3]),
-    .sum (sum_right)
+    .sum (sum_east)
   );
 
   generate
@@ -164,7 +164,7 @@ module WS_MAC_2x2
         .clk (clk),
         .rst (rst),
         .en  ((i == 0) ? xw_reg_en[0] : xw_reg_en[1]),
-        .d   ((i == 0) ? sum_left : sum_right),
+        .d   ((i == 0) ? sum_west : sum_east),
         .q   (xw[i])
       );
       Register #(NBITS) xw_reg_south
@@ -172,7 +172,7 @@ module WS_MAC_2x2
         .clk (clk),
         .rst (rst),
         .en  ((i == 0) ? xw_reg_en[1] : xw_reg_en[0]),
-        .d   ((i == 0) ? sum_left : sum_right),
+        .d   ((i == 0) ? sum_west : sum_east),
         .q   (xw[i+2])
       );
     end
