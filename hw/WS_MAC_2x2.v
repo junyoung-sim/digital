@@ -111,7 +111,7 @@ module WS_MAC_2x2
   logic [3:0][NBITS-1:0] pe_xw;
 
   logic [NBITS-1:0] sum_left;
-  logic [NBITS-1:0] sum_right
+  logic [NBITS-1:0] sum_right;
 
   genvar i;
   generate 
