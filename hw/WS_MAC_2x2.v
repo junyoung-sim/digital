@@ -74,6 +74,116 @@ endmodule
 // Weight-Stationary 2x2 MAC Array
 //==========================================================
 
+module WS_MAC_2x2_Ctrl
+(
+  input  logic       clk,
+  input  logic       rst,
+
+  input  logic       x_recv_val,
+  output logic       x_recv_rdy,
+  input  logic       w_recv_val,
+  output logic       w_recv_rdy,
+
+  output logic       xw_send_val,
+  input  logic       xw_send_rdy,
+
+  output logic       x_op_sel,
+  output logic [1:0] x_reg_en,
+  output logic       w_reg_en,
+
+  output logic [1:0] xw_reg_en
+);
+
+  localparam STATE_INIT = 2'b00;
+  localparam STATE_BUSY = 2'b01;
+  localparam STATE_DONE = 2'b10;
+
+  // State Transition Logic
+
+  logic [1:0] state;
+  logic [1:0] state_next;
+
+  always_comb begin
+    case(state)
+
+      STATE_INIT : state_next = (x_recv_val  ? STATE_BUSY : STATE_INIT);
+      STATE_BUSY : state_next = (x_op_sel    ? STATE_DONE : STATE_BUSY);
+      STATE_DONE : state_next = (xw_send_rdy ? STATE_INIT : STATE_DONE);
+      default    : state_next = (x_recv_val  ? STATE_BUSY : STATE_INIT);
+
+    endcase
+  end
+
+  Register #(2) state_reg
+  (
+    .clk (clk),
+    .rst (rst),
+    .en  (1'b1),
+    .d   (state_next),
+    .q   (state)
+  );
+
+  // Output Logic
+
+  logic x_op_sel_next;
+
+  always_comb begin
+    case(state)
+
+      STATE_INIT : begin
+        x_recv_rdy    = 1'b1;
+        w_recv_rdy    = 1'b1;
+        xw_send_val   = 1'b0;
+        x_op_sel_next = 1'b0;
+        x_reg_en      = {1'b0, x_recv_val};
+        w_reg_en      = w_recv_val;
+        xw_reg_en     = {1'b0, 1'b0};
+      end
+
+      STATE_BUSY : begin
+        x_recv_rdy    = 1'b0;
+        w_recv_rdy    = 1'b0;
+        xw_send_val   = 1'b0;
+        x_op_sel_next = ~x_op_sel;
+        x_reg_en      = {~x_op_sel, 1'b0};
+        w_reg_en      = 1'b0;
+        xw_reg_en     = {x_op_sel, ~x_op_sel};
+      end
+
+      STATE_DONE : begin
+        x_recv_rdy    = 1'b0;
+        w_recv_rdy    = 1'b0;
+        xw_send_val   = 1'b1;
+        x_op_sel_next = 1'b0;
+        x_reg_en      = {1'b0, 1'b0};
+        w_reg_en      = 1'b0;
+        xw_reg_en     = {1'b0, 1'b0};
+      end
+
+      default : begin
+        x_recv_rdy    = 1'b1;
+        w_recv_rdy    = 1'b1;
+        xw_send_val   = 1'b0;
+        x_op_sel_next = 1'b0;
+        x_reg_en      = {1'b0, x_recv_val};
+        w_reg_en      = w_recv_val;
+        xw_reg_en     = {1'b0, 1'b0};
+      end
+
+    endcase
+  end
+
+  Register #(1) x_op_sel_reg
+  (
+    .clk (clk),
+    .rst (rst),
+    .en  (1'b1),
+    .d   (x_op_sel_next),
+    .q   (x_op_sel)
+  );
+
+endmodule
+
 module WS_MAC_2x2
 #(
   parameter NBITS = 8
