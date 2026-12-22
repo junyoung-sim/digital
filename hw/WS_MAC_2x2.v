@@ -212,7 +212,7 @@ module WS_MAC_2x2
 
   logic [1:0] xw_reg_en;
 
-  //WS_MAC_2x2_Ctrl ws_mac_2x2_ctrl(.*);
+  WS_MAC_2x2_Ctrl ws_mac_2x2_ctrl(.*);
 
   // Data Path
 
