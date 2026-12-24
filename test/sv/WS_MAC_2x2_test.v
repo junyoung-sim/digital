@@ -131,7 +131,7 @@ module WS_MAC_2x2_TestSuite
 
     check(
       //            x                             w                            xw
-      {8'h02, 8'h02, 8'h02, 8'h02}, {8'h02, 8'h02, 8'h02, 8'h02}, {8'h00, 8'h00, 8'h00, 8'h00},
+      {8'h01, 8'h01, 8'h01, 8'h01}, {8'h02, 8'h02, 8'h02, 8'h02}, {8'h00, 8'h00, 8'h00, 8'h00},
       // x_recv_val x_recv_rdy w_recv_val w_recv_rdy xw_send_val xw_send_rdy
             1'b1,      1'b1,      1'b1,      1'b1,      1'b0,       1'b0
     );
@@ -143,7 +143,64 @@ module WS_MAC_2x2_TestSuite
     );
     check(
       //            x                             w                            xw
-      {8'h00, 8'h00, 8'h00, 8'h00}, {8'h00, 8'h00, 8'h00, 8'h00}, {8'h08, 8'h00, 8'h00, 8'h08},
+      {8'h00, 8'h00, 8'h00, 8'h00}, {8'h00, 8'h00, 8'h00, 8'h00}, {8'h04, 8'h00, 8'h00, 8'h04},
+      // x_recv_val x_recv_rdy w_recv_val w_recv_rdy xw_send_val xw_send_rdy
+            1'b0,      1'b0,      1'b0,      1'b0,      1'b0,       1'b0
+    );
+    check(
+      //            x                             w                            xw
+      {8'h00, 8'h00, 8'h00, 8'h00}, {8'h00, 8'h00, 8'h00, 8'h00}, {8'h04, 8'h04, 8'h04, 8'h04},
+      // x_recv_val x_recv_rdy w_recv_val w_recv_rdy xw_send_val xw_send_rdy
+            1'b0,      1'b1,      1'b0,      1'b1,      1'b1,       1'b1
+    );
+
+    check(
+      //            x                             w                            xw
+      {8'h00, 8'h00, 8'h00, 8'h00}, {8'h00, 8'h00, 8'h00, 8'h00}, {8'h04, 8'h04, 8'h04, 8'h04},
+      // x_recv_val x_recv_rdy w_recv_val w_recv_rdy xw_send_val xw_send_rdy
+            1'b0,      1'b1,      1'b0,      1'b1,      1'b0,       1'b0
+    );
+
+  endtask
+
+  task test_case_2_back_to_back();
+    t.test_case_begin( "test_case_2_back_to_back" );
+
+    check(
+      //            x                             w                            xw
+      {8'h01, 8'h01, 8'h01, 8'h01}, {8'h02, 8'h02, 8'h02, 8'h02}, {8'h00, 8'h00, 8'h00, 8'h00},
+      // x_recv_val x_recv_rdy w_recv_val w_recv_rdy xw_send_val xw_send_rdy
+            1'b1,      1'b1,      1'b1,      1'b1,      1'b0,       1'b0
+    );
+    check(
+      //            x                             w                            xw
+      {8'h00, 8'h00, 8'h00, 8'h00}, {8'h00, 8'h00, 8'h00, 8'h00}, {8'h00, 8'h00, 8'h00, 8'h00},
+      // x_recv_val x_recv_rdy w_recv_val w_recv_rdy xw_send_val xw_send_rdy
+            1'b0,      1'b0,      1'b0,      1'b0,      1'b0,       1'b0
+    );
+    check(
+      //            x                             w                            xw
+      {8'h00, 8'h00, 8'h00, 8'h00}, {8'h00, 8'h00, 8'h00, 8'h00}, {8'h04, 8'h00, 8'h00, 8'h04},
+      // x_recv_val x_recv_rdy w_recv_val w_recv_rdy xw_send_val xw_send_rdy
+            1'b0,      1'b0,      1'b0,      1'b0,      1'b0,       1'b0
+    );
+    check(
+      //            x                             w                            xw
+      {8'h02, 8'h02, 8'h02, 8'h02}, {8'h00, 8'h00, 8'h00, 8'h00}, {8'h04, 8'h04, 8'h04, 8'h04},
+      // x_recv_val x_recv_rdy w_recv_val w_recv_rdy xw_send_val xw_send_rdy
+            1'b1,      1'b1,      1'b0,      1'b1,      1'b1,       1'b1
+    );
+
+
+    check(
+      //            x                             w                            xw
+      {8'h00, 8'h00, 8'h00, 8'h00}, {8'h00, 8'h00, 8'h00, 8'h00}, {8'h04, 8'h04, 8'h04, 8'h04},
+      // x_recv_val x_recv_rdy w_recv_val w_recv_rdy xw_send_val xw_send_rdy
+            1'b0,      1'b0,      1'b0,      1'b0,      1'b0,       1'b0
+    );
+    check(
+      //            x                             w                            xw
+      {8'h00, 8'h00, 8'h00, 8'h00}, {8'h00, 8'h00, 8'h00, 8'h00}, {8'h08, 8'h04, 8'h04, 8'h08},
       // x_recv_val x_recv_rdy w_recv_val w_recv_rdy xw_send_val xw_send_rdy
             1'b0,      1'b0,      1'b0,      1'b0,      1'b0,       1'b0
     );
@@ -151,7 +208,7 @@ module WS_MAC_2x2_TestSuite
       //            x                             w                            xw
       {8'h00, 8'h00, 8'h00, 8'h00}, {8'h00, 8'h00, 8'h00, 8'h00}, {8'h08, 8'h08, 8'h08, 8'h08},
       // x_recv_val x_recv_rdy w_recv_val w_recv_rdy xw_send_val xw_send_rdy
-            1'b0,      1'b0,      1'b0,      1'b0,      1'b1,       1'b1
+            1'b0,      1'b1,      1'b0,      1'b1,      1'b1,       1'b1
     );
 
     check(
@@ -175,6 +232,7 @@ module WS_MAC_2x2_TestSuite
       t.test_suite_begin( test_suite_name );
 
       if ((test_case <= 0) || (test_case == 1)) test_case_1_simple();
+      if ((test_case <= 0) || (test_case == 2)) test_case_2_back_to_back();
 
       t.test_suite_end();
     end

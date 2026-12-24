@@ -108,8 +108,17 @@ module WS_MAC_2x2_Ctrl
 
       STATE_INIT : state_next = (x_recv_val  ? STATE_BUSY : STATE_INIT);
       STATE_BUSY : state_next = (x_op_sel    ? STATE_DONE : STATE_BUSY);
-      STATE_DONE : state_next = (xw_send_rdy ? STATE_INIT : STATE_DONE);
-      default    : state_next = (x_recv_val  ? STATE_BUSY : STATE_INIT);
+
+      STATE_DONE : begin
+        if(x_recv_val)
+          state_next = STATE_BUSY;
+        else if(xw_send_rdy)
+          state_next = STATE_INIT;
+        else
+          state_next = STATE_DONE;
+      end
+
+      default : state_next = (x_recv_val ? STATE_BUSY : STATE_INIT);
 
     endcase
   end
@@ -130,16 +139,6 @@ module WS_MAC_2x2_Ctrl
   always_comb begin
     case(state)
 
-      STATE_INIT : begin
-        x_recv_rdy    = 1'b1;
-        w_recv_rdy    = 1'b1;
-        xw_send_val   = 1'b0;
-        x_op_sel_next = 1'b0;
-        x_reg_en      = {1'b0, x_recv_val};
-        w_reg_en      = w_recv_val;
-        xw_reg_en     = {1'b0, 1'b0};
-      end
-
       STATE_BUSY : begin
         x_recv_rdy    = 1'b0;
         w_recv_rdy    = 1'b0;
@@ -150,20 +149,10 @@ module WS_MAC_2x2_Ctrl
         xw_reg_en     = {x_op_sel, ~x_op_sel};
       end
 
-      STATE_DONE : begin
-        x_recv_rdy    = 1'b0;
-        w_recv_rdy    = 1'b0;
-        xw_send_val   = 1'b1;
-        x_op_sel_next = 1'b0;
-        x_reg_en      = {1'b0, 1'b0};
-        w_reg_en      = 1'b0;
-        xw_reg_en     = {1'b0, 1'b0};
-      end
-
       default : begin
         x_recv_rdy    = 1'b1;
         w_recv_rdy    = 1'b1;
-        xw_send_val   = 1'b0;
+        xw_send_val   = (state == STATE_DONE);
         x_op_sel_next = 1'b0;
         x_reg_en      = {1'b0, x_recv_val};
         w_reg_en      = w_recv_val;
