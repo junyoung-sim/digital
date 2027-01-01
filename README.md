@@ -1,6 +1,6 @@
 # Digital IP
 
-This is a repository of fundamental and experimental digital blocks I designed and tested for FPGA/ASIC prototyping. Below is a list of blocks completed thus far, as well as short descriptions for those worth discussing:
+This is a repository of fundamental and experimental digital blocks I designed and tested for FPGA/ASIC prototyping. Below is a partial list of blocks completed thus far, as well as short descriptions for those worth discussing:
 
 1. Valid/Ready 2x2 Weight-Stationary MAC Array with Bidirectional Data Flow
 2. Synchronous SerDes Buffer
