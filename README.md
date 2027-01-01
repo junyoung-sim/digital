@@ -16,6 +16,6 @@ Matrices flow in a staggering pattern across one direction in a systolic array. 
 
 [WS_MAC_2x2 : RTL](https://github.com/junyoung-sim/digital/blob/main/hw/WS_MAC_2x2.v)
 
-[WS_MAC_2x2 : Testbench (Top-Level)](https://github.com/junyoung-sim/digital/blob/main/test/sv/WS_MAC_2x2_test.v)
+[WS_MAC_2x2 : Testbench (Top)](https://github.com/junyoung-sim/digital/blob/main/test/sv/WS_MAC_2x2_test.v)
 
 [WS_MAC_2x2 : Testbench (PE)](https://github.com/junyoung-sim/digital/blob/main/test/sv/WS_MAC_2x2_PE_test.v)
